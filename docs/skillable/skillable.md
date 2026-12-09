@@ -228,7 +228,7 @@ See the official [OpenAI Responses API guide](https://learn.microsoft.com/azure/
 
 ## Step 1: Review the code
 
-Open **src/01_first_inference.py**. The script first loads configuration and creates a project client with your signed-in Azure identity:
+Open **src/01_first_inference.py**. The script first loads configuration and creates a project client with your signed-in Azure identity: Add the following code below replacing the existing load_dotenv() section on line 14.
 
 ```python
 load_dotenv()
@@ -858,10 +858,9 @@ This runs gpt-5.4-mini first. If confidence is below 0.8, it re-runs with gpt-5.
 
 If you finish early, try these:
 
-1. **Add a third model** -- Deploy Phi-4 and add it to the comparison.
-2. **Create your own test set** -- Write 10 Caldova consumer feedback items that span edge cases (delivery complaints, competitor mentions, sarcastic praise, ambiguous symptom mentions).
-3. **Measure consistency** -- Run the same feedback item five times and record any variation in sentiment, confidence, or review category.
-4. **Adjust the prompt** -- Make the system prompt stricter about what counts as a POTENTIAL_ADVERSE_EVENT and see how it changes routing decisions.
+1. **Create your own test set** -- Write 10 Caldova consumer feedback items that span edge cases (delivery complaints, competitor mentions, sarcastic praise, ambiguous symptom mentions).
+2. **Measure consistency** -- Run the same feedback item five times and record any variation in sentiment, confidence, or review category.
+3. **Adjust the prompt** -- Make the system prompt stricter about what counts as a POTENTIAL_ADVERSE_EVENT and see how it changes routing decisions.
 
 ## What you learned
 
