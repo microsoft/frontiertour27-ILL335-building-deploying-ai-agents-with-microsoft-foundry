@@ -228,7 +228,10 @@ See the official [OpenAI Responses API guide](https://learn.microsoft.com/azure/
 
 ## Step 1: Review the code
 
-Open **src/01_first_inference.py**. The script first loads configuration and creates a project client with your signed-in Azure identity: Add the following code below replacing the existing load_dotenv() section on line 14.
+Open **src/01_first_inference.py**. The script first loads configuration and creates a project client with your signed-in Azure identity: 
+- **Loads** the project endpoint and model deployment from **.env**.
+- **Authenticates** with your Azure identity instead of an API key.
+- **Establishes** a reusable client for your Foundry project.
 
 ```python
 load_dotenv()
@@ -241,11 +244,7 @@ project_client = AIProjectClient(
     credential=DefaultAzureCredential(),
 )
 ```
-
-- **Loads** the project endpoint and model deployment from **.env**.
-- **Authenticates** with your Azure identity instead of an API key.
-- **Establishes** a reusable client for your Foundry project.
-- **Provides** an OpenAI-compatible inference client:
+Then **provides** an OpenAI-compatible inference client:
 
 ```python
 inference_client = project_client.get_openai_client()
@@ -328,11 +327,16 @@ Observe whether the response follows both the durable instructions and the curre
 
 > **Note:** Whenever you edit one file of your project save it ('CTRL+S' or '⌘+S') before running the script again. 
 
+To test the changes, run the updated script, using the same command as before:
+```powershell
+python src/01_first_inference.py
+```
+
 > **Tip** If you get errors when running the new version of the script, double check the indention is correct. 
 
 ## Step 4: Try multi-turn continuity
 
-The Responses API can continue from an earlier response by passing its ID. In a temporary experiment, add a follow-up after the first request. Paste the following code at the end of the main() function in your script:
+The Responses API can continue from an earlier response by passing its ID. In a temporary experiment, add a follow-up after the first request. Paste the following code at the bottom of the main() function in your script. Note that you will also need to indent the copied text, to avoid incurring in compilation errors:
 
 ```python
 follow_up = inference_client.responses.create(
@@ -1128,10 +1132,7 @@ If installation fails or requires a newer CLI, See [evaluations extension guide]
 3. Run this block. When PowerShell displays the prompt, paste that value and press **Enter**:
 
 ```powershell
-$env:FOUNDRY_PROJECT_ENDPOINT = Read-Host "Paste the existing PROJECT_ENDPOINT value"
-if ([string]::IsNullOrWhiteSpace($env:FOUNDRY_PROJECT_ENDPOINT)) {
-    throw "The existing Foundry project endpoint is required before continuing."
-}
+$env:FOUNDRY_PROJECT_ENDPOINT = Read-Host "Paste the existing PROJECT_ENDPOINT value"; if ([string]::IsNullOrWhiteSpace($env:FOUNDRY_PROJECT_ENDPOINT)) { throw "The existing Foundry project endpoint is required before continuing." }
 ```
 
 **Expected result:** PowerShell returns to the prompt without an error. The evaluations CLI can now use the same project as your agent. It does not automatically read the Python agent's **PROJECT_ENDPOINT** key from **.env**.
@@ -1141,6 +1142,8 @@ Do not print or share **.env**. Keep the lab's existing authenticated identity a
 ## Step 4: Generate the test cases and scoring rubric
 
 Run the following command. It asks for **turn-level** cases: one request and response per row, not multi-turn conversation scenarios.
+
+**This will take 15-20mins to complete**
 
 **--max-samples 15** requests up to 15 cases; it does not guarantee that the preview generator returns exactly 15. Wait for both generation jobs to finish, then check the actual count in Step 5 before initializing or running an evaluation.
 
@@ -1161,9 +1164,7 @@ azd ai eval generate `
 If prompted:
 
 1. For **What do you want to generate?**, select **Dataset and evaluator**.
-2. If asked for the evaluation level, select **Turn**, never **Conversation**.
-3. Check the generation plan against this table.
-4. Only when the settings match, choose **Generate** and wait for both jobs to finish.
+2. Choose **Generate** and wait for both jobs to finish.
 
 | Setting | Required value |
 |---------|----------------|
@@ -1180,6 +1181,13 @@ If prompted:
 If the plan says **Conversation** or **scenarios**, cancel. If these names already exist, do not overwrite them automatically: use the recovery guidance below. Ignore the CLI's suggested next command for now; complete Step 5 first.
 
 ## Step 5: Check the generated dataset
+**Ensure Step 4 completes before mobing on to Step 5**
+
+You will see a message in the VSCode Terminal: 
+> Generation completed
+> dataset job: datagen-*******
+> evaluator job: evaluatorgen-caldova-quality-turn-v1-****
+ 
 
 **You do not need to run a command for this step.** Inspect the generated file in VS Code:
 

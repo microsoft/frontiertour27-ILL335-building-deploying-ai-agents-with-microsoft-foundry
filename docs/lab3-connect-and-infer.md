@@ -21,6 +21,10 @@ See the official [OpenAI Responses API guide](https://learn.microsoft.com/azure/
 
 Open `src/01_first_inference.py`. The script first loads configuration and creates a project client with your signed-in Azure identity:
 
+- **Loads** the project endpoint and model deployment from `.env`.
+- **Authenticates** with your Azure identity instead of an API key.
+- **Establishes** a reusable client for your Foundry project.
+
 ```python
 load_dotenv()
 
@@ -33,10 +37,7 @@ project_client = AIProjectClient(
 )
 ```
 
-- **Loads** the project endpoint and model deployment from `.env`.
-- **Authenticates** with your Azure identity instead of an API key.
-- **Establishes** a reusable client for your Foundry project.
-- **Provides** an OpenAI-compatible inference client:
+The script then obtains an OpenAI-compatible inference client:
 
 ```python
 inference_client = project_client.get_openai_client()
@@ -117,9 +118,17 @@ input="Summarize two ways consumer feedback analysis could help Caldova."
 ```
 Observe whether the response follows both the durable instructions and the current input.
 
+Save your changes (**Ctrl+S** on Windows/Linux or **Cmd+S** on macOS), then rerun the script:
+
+```powershell
+python src/01_first_inference.py
+```
+
+> **Tip:** If the edited script reports an indentation error, check that your changes line up with the surrounding code.
+
 ## Step 4: Try multi-turn continuity
 
-The Responses API can continue from an earlier response by passing its ID. In a temporary experiment, add a follow-up after the first request:
+The Responses API can continue from an earlier response by passing its ID. Paste this follow-up at the end of `main()`, before the `if __name__ == "__main__":` block. Indent it four spaces to match the other statements in `main()`:
 
 ```python
 follow_up = inference_client.responses.create(
