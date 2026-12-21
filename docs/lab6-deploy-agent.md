@@ -248,13 +248,10 @@ If installation reports a CLI compatibility requirement, update `azd` to a versi
 
 1. In VS Code Explorer, open the repository's existing `.env`.
 2. Find `PROJECT_ENDPOINT=` and copy **only the value after `=`**, without surrounding quotes.
-3. Run this block. When PowerShell displays the prompt, paste that value and press **Enter**:
+3. Paste this single command into PowerShell and press **Enter**. When prompted, paste the endpoint value and press **Enter** again:
 
 ```powershell
-$env:FOUNDRY_PROJECT_ENDPOINT = Read-Host "Paste the existing PROJECT_ENDPOINT value"
-if ([string]::IsNullOrWhiteSpace($env:FOUNDRY_PROJECT_ENDPOINT)) {
-  throw "The existing Foundry project endpoint is required before continuing."
-}
+$env:FOUNDRY_PROJECT_ENDPOINT = Read-Host "Paste the existing PROJECT_ENDPOINT value"; if ([string]::IsNullOrWhiteSpace($env:FOUNDRY_PROJECT_ENDPOINT)) { throw "The existing Foundry project endpoint is required before continuing." }
 ```
 
 **Expected result:** PowerShell returns to the prompt without an error. The evaluations CLI can now use the same project as your agent. It does not automatically read the Python agent's `PROJECT_ENDPOINT` key from `.env`.
@@ -264,6 +261,8 @@ Do not print or share `.env`. Use the same authenticated identity and subscripti
 ### Step 4: Generate the test cases and scoring rubric
 
 Run the following command. It asks for **turn-level** cases: one request and response per row, not multi-turn conversation scenarios.
+
+Allow about **15–20 minutes** for generation.
 
 `--max-samples 15` requests up to 15 cases; it does not guarantee that the preview generator returns exactly 15. Wait for both generation jobs to finish, then check the actual count in Step 5 before initializing or running an evaluation.
 
@@ -284,9 +283,7 @@ azd ai eval generate `
 If prompted:
 
 1. For **What do you want to generate?**, select **Dataset and evaluator**.
-2. If asked for the evaluation level, select **Turn**, never **Conversation**.
-3. Check the generation plan against this table.
-4. Only when the settings match, choose **Generate** and wait for both jobs to finish.
+2. Confirm the settings match the table below, then choose **Generate** and wait for both jobs to finish.
 
 | Setting | Required value |
 |---------|----------------|
@@ -303,6 +300,8 @@ If prompted:
 If the plan says **Conversation** or **scenarios**, cancel. If these names already exist, do not overwrite them automatically: use the recovery guidance below. Ignore the CLI's suggested next command for now; complete Step 5 first.
 
 ### Step 5: Check the generated dataset
+
+Ensure Step 4 completes before moving on to Step 5
 
 **You do not need to run a command for this step.** Inspect the generated file in VS Code:
 
