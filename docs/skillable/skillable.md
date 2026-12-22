@@ -1168,11 +1168,9 @@ When prompted, choose **Dataset and evaluator**, confirm the settings below, and
 
 **Expected result:** The dataset and evaluator are downloaded and listed in **evals/azure.eval.yaml**. Their usual paths are **evals/datasets/caldova-generated-turn.jsonl** and **evals/evaluators/caldova-quality-turn.json**.
 
-If the plan says **Conversation** or **scenarios**, cancel. If these names already exist, do not overwrite them automatically: use the recovery guidance below. Ignore the CLI's suggested next command for now; complete Step 5 first.
-
 ## Step 5: Check the generated dataset
 
-After both generation jobs finish, open **evals\datasets\caldova-generated-turn.jsonl** in VS Code (**Ctrl+P**). No command is needed.
+After both generation jobs finish, open **evals\datasets\caldova-generated-turn.jsonl** in VS Code (click **Ctrl+P** and then type the file name to search).
 
 1. Count the non-empty lines; each should be one JSON object. The target is **15 non-empty lines**. If fewer were generated, use the recovery steps below.
 2. Check that every object has a non-empty **"query"** field containing feedback text.
@@ -1191,8 +1189,8 @@ Stop before Step 6 if the file is empty, has more than 15 rows, or any row lacks
 
 1. Confirm both jobs finished and check their output for errors. Do not start another generation while a job is running.
 2. Preserve the existing files and catalog. Do not add dummy rows, duplicate cases, or use **--force** to overwrite them.
-3. Retry Step 4 once, changing only **--path evals** to **--path evals-retry-1** (an unused folder). Keep the dataset and evaluator names unchanged. This makes additional billable model calls and may produce different cases.
-4. Repeat Step 5 using **evals-retry-1\datasets\caldova-generated-turn.jsonl** and **evals-retry-1/evaluators/caldova-quality-turn.json**. If the retry passes all Step 5 checks, use **--path evals-retry-1** instead of **--path evals** in every remaining evaluation command, and open files under **evals-retry-1/** instead of **evals/**. Do not mix the original dataset or rubric with the retry.
+3. Retry the whole Step 4 procedure once, changing only **--path evals** to **--path evals-retry-1** (an unused folder). Keep the dataset and evaluator names unchanged. This makes additional billable model calls and may produce different cases.
+4. Repeat the whole Step 5 procedure using **evals-retry-1\datasets\caldova-generated-turn.jsonl** and **evals-retry-1/evaluators/caldova-quality-turn.json**. If the retry passes all Step 5 checks, use **--path evals-retry-1** instead of **--path evals** in every remaining evaluation command, and open files under **evals-retry-1/** instead of **evals/**. Do not mix the original dataset or rubric with the retry.
 5. If that folder already exists, or the retry still fails the checks, stop and ask your instructor. You can skip this optional Part C and continue to **Part 7: Workshop summary and learning outcomes** rather than repeatedly generating billable replacements.
 
 **Dataset count is not a pass count.** For example, 15 rows may yield 15 passed or 13 passed and 2 failed. Results can vary between runs; inspect failures in Step 10 rather than regenerating until every case passes.
@@ -1219,7 +1217,7 @@ Check that the preview matches the command above, then choose **Add evaluation**
 
 ## Step 7: Register the evaluation in Foundry
 
-With your instructor's approval, run:
+To register the evaluation in Foundry, run the following command:
 
 ```powershell
 azd ai eval create caldova-generated-turn --path evals
@@ -1230,6 +1228,9 @@ azd ai eval create caldova-generated-turn --path evals
 If this command fails, **stop before Step 8**. Do not use **azd up** or guess a service name as a workaround.
 
 **Recover an evaluator version mismatch**
+
+> [!NOTE]
+> If you didn't get any error so far, please skip this paragraph and move to Step 8.
 
 An error such as **version 3 on the project but 2 was recorded at the last deploy** means the published evaluator advanced since this local configuration last reconciled it, and the local definition differs. This is a conflict safeguard, not an agent deployment failure. Regeneration or a standalone **evaluator update** can leave the local and published definitions out of sync. A separate local retry folder does not isolate evaluator names in the same Foundry project.
 
@@ -1285,7 +1286,7 @@ If monitoring times out, repeat only the **run show** command above with the sam
 
 In Foundry Toolkit, open **My Resources > Evaluations**, select **caldova-generated-turn** and your run, then review each criterion and one failed or borderline case. Read its assistant response (**sample.output_text**) and evaluator explanation. If all cases passed, inspect a passing case. You can use the CLI below if the Toolkit view is unavailable.
 
-	!IMAGE[eval_results.png](instructions356855/eval_results.png)
+!IMAGE[eval_results.png](instructions356855/eval_results.png)
 
 **If Evaluations is empty or says you are not signed in**
 
@@ -1304,7 +1305,9 @@ azd ai eval run show --path evals --eval caldova-generated-turn --run $runId
 
 If the CLI shows the run, continue with the review below; Toolkit visibility is not required. If it reports an authentication, permission, or project error, share the sanitized error with your instructor. Do not regenerate, re-register, redeploy, or start another run to refresh the UI.
 
-**CLI review (also valid if the Toolkit is unavailable):** List failed cases:
+**CLI review (also valid if the Toolkit is unavailable):** 
+
+List failed cases:
 
 ```powershell
 azd ai eval run output list --path evals --eval caldova-generated-turn --run $runId --failed-only
@@ -1375,7 +1378,7 @@ azd ai eval run list --path evals --eval caldova-generated-turn
 | `azd ai agent show` | Check agent status |
 | `azd ai agent invoke "msg"` | Send a message to the agent |
 | `azd ai agent monitor` | Stream container logs |
-| `azd extension install azure.ai.evaluations` | Add evaluations commands, with instructor approval |
+| `azd extension install azure.ai.evaluations` | Add evaluations commands |
 | `azd ai eval generate` | Generate a dataset and rubric from the evaluation brief |
 | `azd ai eval init` | Configure an evaluation and its service entry |
 | `azd ai eval run start` | Start a new evaluation run |
