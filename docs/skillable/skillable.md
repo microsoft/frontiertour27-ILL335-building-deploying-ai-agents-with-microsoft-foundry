@@ -1096,7 +1096,7 @@ The agent status is **active**, and the remote invocation returns a JSON object 
 
 ======
 
-# Part C: Generate an evaluation suite (optional preview)
+# (Optional) Part C: Generate an evaluation suite 
 
 A smoke test checks one response. In this part, you will request 15 test cases, check the generated dataset, run the cases against your deployed agent, and review the scores.
 
@@ -1181,7 +1181,7 @@ If prompted:
 If the plan says **Conversation** or **scenarios**, cancel. If these names already exist, do not overwrite them automatically: use the recovery guidance below. Ignore the CLI's suggested next command for now; complete Step 5 first.
 
 ## Step 5: Check the generated dataset
-**Ensure Step 4 completes before mobing on to Step 5**
+**Ensure Step 4 completes before moving on to Step 5**
 
 You will see a message in the VSCode Terminal: 
 > Generation completed
@@ -1315,6 +1315,9 @@ If monitoring times out, repeat only the **run show** command above with the sam
 
 1. In the Foundry Toolkit, expand **My Resources > Evaluations**.
 2. Select **caldova-generated-turn** and the run you just completed. If the view is empty or asks you to sign in, follow the recovery guidance below; you can also complete this step using the CLI.
+
+	!IMAGE[eval_results.png](instructions356855/eval_results.png)
+
 3. Review the scores for each criterion, not only the aggregate pass rate.
 4. Open a failed or borderline case and read both the assistant response (**sample.output_text**) and the evaluator's explanation. If all cases passed, inspect one passing case instead.
 
@@ -1376,8 +1379,6 @@ azd ai eval run output list --path evals --eval caldova-generated-turn --run $ru
 ```
 
 Omit **--failed-only** if you want to list every case, including passes. Use each case's displayed **ITEM** number with **output show**.
-
-!IMAGE[eval_results.png](instructions356855/eval_results.png)
 
 **Expected result:** Using either the Toolkit/portal or the CLI, you can identify a case, its response, its score, and the explanation for that score. An empty Toolkit view does not block completion when the CLI results are available.
 
@@ -1459,7 +1460,7 @@ azd ai eval init `
     --judge-model gpt-5.4-mini
 ```
 
-   When prompted, confirm **turn** and choose **Add evaluation**. If the CLI already reported **eval added**, this step succeeded: do not run **init** again. Continue with the editor action below.
+   When prompted, confirm **Add evaluation**. If the CLI already reported **eval added**, this step succeeded: do not run **init** again. Continue with the editor action below.
 
 2. **Editor action: edit the YAML file, not the terminal.**
 
@@ -1503,8 +1504,9 @@ azd ai eval init `
 
    - In **evals/azure.eval.yaml**, find the **caldova-quality-turn** evaluator's catalog entry and open the JSON file named by its **source**, relative to that YAML file. Normally this is **evals\evaluators\caldova-quality-turn.json**, but version-conflict recovery may have selected a different file.
    - The file has a **dimensions** array. Each object in it is one scoring dimension, with its own **id**, **description**, and **weight**.
-   - **Generated dimension IDs are not fixed.** Select dimensions by what their descriptions assess, using the table below. For sentiment, press **Ctrl+F**, search for **sentiment**, then press **Esc** and read the matching objects. Both **sentiment_accuracy** and **sentiment_label_accuracy** are possible IDs; neither is required. Find the **description** in the object that scores sentiment-label correctness; it may appear above the **id**.
+   - **Generated dimension IDs are not fixed.** Select dimensions by what their descriptions assess, using the table below. For example, for sentiment, press **Ctrl+F**, search for **sentiment**, then press **Esc** and read the matching objects. Both **sentiment_accuracy** and **sentiment_label_accuracy** are possible IDs; neither is required. Find the **description** in the object that scores sentiment-label correctness; it may appear above the **id**.
    - Append the sentence below to the end of that description, **inside its existing double quotes**, with a space after the original text. Do not add a new property or paste the sentence outside the string.
+   - Repeat the same process for the other items in the table below.
 
    | Dimension to find | Search text | Confirm from its description |
    |-------------------|-------------|-----------------------------|
